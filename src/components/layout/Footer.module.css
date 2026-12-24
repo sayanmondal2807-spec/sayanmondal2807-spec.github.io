@@ -18,6 +18,14 @@
   text-decoration: none;
 }
 
+.top svg {
+  transition: translate 0.3s var(--ease);
+}
+
+.top:hover svg {
+  translate: 0 -4px;
+}
+
 .top:hover {
   text-decoration: underline;
   text-underline-offset: 0.3em;

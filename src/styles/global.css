@@ -7,7 +7,10 @@
   --surface: #f4f6f9;
   --line: #dbe1ea;
   --navy: #12294b;
+  --navy-deep: #0a1a33;
   --accent: #1d56a8;
+  --accent-light: #9cc2ff;
+  --shadow: 0 1.25rem 2.5rem -1.25rem rgb(18 41 75 / 0.28);
 
   /* Record states in the offline demo. */
   --synced: #e3f1ea;
@@ -24,7 +27,7 @@
   line-height: 1.6;
   color: var(--ink);
   background: var(--paper);
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 3.5rem;
   -webkit-text-size-adjust: 100%;
 }
 

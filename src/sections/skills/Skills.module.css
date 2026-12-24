@@ -1,7 +1,22 @@
 .groups {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  gap: 2rem 3rem;
+  gap: 1.25rem;
+}
+
+.group {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background: #fff;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.group:hover {
+  border-color: #a9bddb;
+  box-shadow: var(--shadow);
 }
 
 .group h3 {

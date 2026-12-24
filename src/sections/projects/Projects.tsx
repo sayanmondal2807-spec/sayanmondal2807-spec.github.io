@@ -1,6 +1,7 @@
 import { Reveal } from '../../components/ui/Reveal';
 import { Section } from '../../components/ui/Section';
 import { Stack } from '../../components/ui/Stack';
+import { trackPointer } from '../../components/ui/trackPointer';
 import { profile } from '../../content/profile';
 import { oqsha, otherProjects, practiceBuilds } from '../../content/projects';
 import { FormRulesDemo } from './demos/FormRulesDemo';
@@ -28,10 +29,12 @@ export function Projects() {
 
       <ul className={styles.others}>
         {otherProjects.map((project, index) => (
-          <Reveal as="li" key={project.id} className={styles.card} index={index % 3}>
-            <h3>{project.name}</h3>
-            <p>{project.summary}</p>
-            <Stack items={project.stack} />
+          <Reveal as="li" key={project.id} index={index % 3}>
+            <div className={styles.card} onPointerMove={trackPointer}>
+              <h3>{project.name}</h3>
+              <p>{project.summary}</p>
+              <Stack items={project.stack} />
+            </div>
           </Reveal>
         ))}
       </ul>

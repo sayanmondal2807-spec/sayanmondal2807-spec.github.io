@@ -6,7 +6,7 @@ import styles from './Skills.module.css';
 
 export function Skills() {
   return (
-    <Section id="skills" title="Skills">
+    <Section id="skills" title="Skills" tinted>
       <div className={styles.groups}>
         {skillGroups.map((group, index) => (
           <Reveal key={group.name} className={styles.group} index={index % 3}>

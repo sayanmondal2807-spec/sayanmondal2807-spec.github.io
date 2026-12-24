@@ -11,11 +11,12 @@ export const profile = {
     'I am a top contributor to OQSHA, with 1,000+ code changes merged. I built the offline support that keeps its users working without a network, I maintain its CI/CD pipelines, and I guide junior developers on the team.',
     'I also work directly with clients on requirements and technology choices. As a personal project I am building a blog and dashboard in Next.js, and I am currently learning ASP.NET Core and C#.',
   ],
-  facts: [
-    { term: 'Current role', detail: 'Software Engineer, Osmosys Software Solutions' },
-    { term: 'Experience', detail: '5+ years in web and mobile' },
-    { term: 'Core stack', detail: 'Angular, TypeScript, Ionic' },
-    { term: 'Location', detail: 'Durgapur, India. Open to relocate to Hyderabad or Bengaluru' },
+  location: 'Durgapur, India. Open to relocate to Hyderabad or Bengaluru',
+  stats: [
+    { value: 5, label: 'Years of experience' },
+    { value: 30, label: 'Clients using OQSHA' },
+    { value: 1000, label: 'Code changes merged' },
+    { value: 600, label: 'Of those linked to tracked bugs' },
   ],
 } as const;
 

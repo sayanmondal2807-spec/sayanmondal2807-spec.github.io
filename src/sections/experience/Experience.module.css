@@ -16,29 +16,61 @@
   color: var(--accent);
 }
 
+.role {
+  position: sticky;
+  top: 6.5rem;
+  align-self: start;
+}
+
 .timeline {
-  border-left: 2px solid var(--line);
+  position: relative;
+  border-left: 2px solid #cdd7e5;
+}
+
+.rail {
+  position: absolute;
+  inset: 0 auto 0 -2px;
+  width: 2px;
+  background: var(--accent);
+  transform-origin: top;
 }
 
 .highlight {
   position: relative;
-  padding-left: 1.75rem;
+  margin-left: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background: #fff;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.highlight:hover {
+  border-color: #a9bddb;
+  box-shadow: var(--shadow);
 }
 
 .highlight + .highlight {
-  margin-top: 1.75rem;
+  margin-top: 1rem;
 }
 
 .highlight::before {
   content: '';
   position: absolute;
-  top: 0.45rem;
-  left: -0.4375rem;
+  top: 1.75rem;
+  left: calc(-1.75rem - 8px);
   width: 0.75rem;
   height: 0.75rem;
   border: 2px solid var(--accent);
   border-radius: 50%;
   background: #fff;
+  transition: background 0.3s;
+}
+
+.highlight:hover::before {
+  background: var(--accent);
 }
 
 .highlight h4 {
@@ -52,6 +84,10 @@
 @media (max-width: 47.99rem) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .role {
+    position: static;
   }
 
   .timeline {

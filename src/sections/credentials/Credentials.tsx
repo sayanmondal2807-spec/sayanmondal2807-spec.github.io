@@ -15,22 +15,23 @@ export function Credentials() {
 
   return (
     <Section id="education" title="Education and certificates">
-      <div className={styles.layout}>
-        <Reveal className={styles.degree}>
-          <h3>{degree.title}</h3>
-          <p>{degree.school}</p>
-          <p>{degree.dates}</p>
-          <p className={styles.grade}>CGPA: {degree.grade}</p>
+      <ul className={styles.grid}>
+        <Reveal as="li">
+          <div className={styles.degree}>
+            <h3>{degree.title}</h3>
+            <p>{degree.school}</p>
+            <p>{degree.dates}</p>
+            <p className={styles.grade}>CGPA: {degree.grade}</p>
+          </div>
         </Reveal>
-
-        <ul className={styles.certificates}>
-          {certificates.map((certificate, index) => (
-            <Reveal as="li" key={certificate.title} index={index}>
-              <button
-                type="button"
-                className={styles.certificate}
-                onClick={() => setShown(certificate)}
-              >
+        {certificates.map((certificate, index) => (
+          <Reveal as="li" key={certificate.title} index={(index + 1) % 3}>
+            <button
+              type="button"
+              className={styles.certificate}
+              onClick={() => setShown(certificate)}
+            >
+              <span className={styles.thumb}>
                 <img
                   src={certificate.image}
                   alt=""
@@ -38,18 +39,18 @@ export function Credentials() {
                   height={certificate.height}
                   loading="lazy"
                 />
-                <span>
-                  <strong>{certificate.title}</strong>
-                  <span className={styles.issuer}>
-                    {certificate.issuer}, {certificate.date}
-                  </span>
+              </span>
+              <span className={styles.caption}>
+                <strong>{certificate.title}</strong>
+                <span className={styles.issuer}>
+                  {certificate.issuer}, {certificate.date}
                 </span>
-                <span className="visually-hidden">View certificate</span>
-              </button>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
+              </span>
+              <span className="visually-hidden">View certificate</span>
+            </button>
+          </Reveal>
+        ))}
+      </ul>
 
       <dialog
         ref={dialogRef}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import button from '../../components/ui/Button.module.css';
 import { Icon } from '../../components/ui/Icon';
 import { Reveal } from '../../components/ui/Reveal';
+import { trackPointer } from '../../components/ui/trackPointer';
 import { profile } from '../../content/profile';
 import styles from './Contact.module.css';
 
@@ -32,9 +33,14 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className={styles.contact} aria-labelledby="contact-title">
+    <section
+      id="contact"
+      className={styles.contact}
+      onPointerMove={trackPointer}
+      aria-labelledby="contact-title"
+    >
       <Reveal className={styles.inner}>
-        <h2 id="contact-title">Get in touch</h2>
+        <h2 id="contact-title">Let’s work together</h2>
         <p className={styles.intro}>
           I am open to relocating to Hyderabad or Bengaluru. Email is the best way to reach me.
         </p>
@@ -42,11 +48,11 @@ export function Contact() {
           {profile.email}
         </a>
         <div className={styles.actions}>
-          <button type="button" className={button.primary} onClick={copyEmail}>
+          <button type="button" className={button.light} onClick={copyEmail}>
             <Icon name={copyState === 'copied' ? 'check' : 'copy'} />
             Copy email address
           </button>
-          <a className={button.secondary} href={profile.resume} download>
+          <a className={button.outline} href={profile.resume} download>
             Download resume
             <Icon name="download" />
           </a>

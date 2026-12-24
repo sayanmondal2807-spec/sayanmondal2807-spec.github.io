@@ -1,3 +1,5 @@
+import { useMotionValueEvent, useScroll } from 'motion/react';
+import * as m from 'motion/react-m';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { navigation, profile } from '../../content/profile';
 import { useActiveSection } from '../../hooks/useActiveSection';
@@ -9,6 +11,9 @@ const sectionIds = navigation.map((item) => item.id);
 export function Header() {
   const active = useActiveSection(sectionIds);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY, scrollYProgress } = useScroll();
+  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 24));
   const listRef = useRef<HTMLUListElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -50,7 +55,7 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className={styles.header} data-open={menuOpen}>
+    <header className={styles.header} data-open={menuOpen} data-solid={scrolled || menuOpen}>
       <a className={styles.skip} href="#main">
         Skip to content
       </a>
@@ -89,6 +94,7 @@ export function Header() {
           </a>
         </nav>
       </div>
+      <m.div className={styles.progress} style={{ scaleX: scrollYProgress }} aria-hidden="true" />
     </header>
   );
 }

@@ -3,7 +3,15 @@
   grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 0.625rem;
+  border-radius: 0.75rem;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.4s;
+}
+
+.project:hover {
+  border-color: #a9bddb;
+  box-shadow: var(--shadow);
 }
 
 .copy {
@@ -34,12 +42,14 @@
   gap: 1rem;
   margin: 0;
   padding: clamp(1rem, 3vw, 2.25rem);
-  background: var(--surface);
+  background: linear-gradient(145deg, #eaf0f9, #dbe6f5);
 }
 
 .demo figcaption {
   font-size: 0.875rem;
   color: var(--ink-soft);
+  text-align: center;
+  text-wrap: balance;
 }
 
 @media (max-width: 59.99rem) {

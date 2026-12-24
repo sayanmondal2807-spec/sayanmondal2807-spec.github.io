@@ -14,7 +14,7 @@ interface FeaturedProjectProps {
 export function FeaturedProject({ project, caption, children }: FeaturedProjectProps) {
   return (
     <Reveal className={styles.project}>
-      <article className={styles.copy}>
+      <Reveal className={styles.copy} index={1}>
         <h3>{project.name}</h3>
         <p>{project.summary}</p>
         <ul className={styles.points}>
@@ -23,9 +23,9 @@ export function FeaturedProject({ project, caption, children }: FeaturedProjectP
           ))}
         </ul>
         <Stack items={project.stack} />
-      </article>
+      </Reveal>
       <figure className={styles.demo}>
-        {children}
+        <Reveal index={3}>{children}</Reveal>
         <figcaption>{caption}</figcaption>
       </figure>
     </Reveal>

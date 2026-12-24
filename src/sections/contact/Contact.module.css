@@ -1,33 +1,48 @@
 .contact {
-  margin-top: var(--section);
-  border-block: 1px solid var(--line);
-  background: var(--surface);
+  background:
+    radial-gradient(
+      34rem circle at var(--px, 80%) var(--py, 50%),
+      rgb(92 150 235 / 0.22),
+      transparent
+    ),
+    linear-gradient(135deg, var(--navy-deep), var(--navy) 60%, #1b3f73);
+  color: #fff;
 }
 
 .inner {
   max-width: 72rem;
   margin-inline: auto;
-  padding: clamp(3rem, 7vw, 5rem) var(--gutter) clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter) clamp(3rem, 7vw, 5.5rem);
 }
 
 .contact h2 {
-  font-size: clamp(1.625rem, 3vw, 2.125rem);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  letter-spacing: -0.025em;
 }
 
 .intro {
-  margin-top: 0.75rem;
-  font-size: 1.0625rem;
-  color: var(--ink-soft);
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  color: #d5e0f0;
 }
 
 .email {
   display: inline-block;
-  margin-block: 1.5rem;
-  font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+  margin-block: 2rem;
+  font-size: clamp(1.1875rem, 3vw, 1.875rem);
   font-weight: 600;
-  color: var(--accent);
-  text-underline-offset: 0.25em;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
   overflow-wrap: anywhere;
+  transition:
+    background-size 0.5s var(--ease),
+    color 0.3s;
+}
+
+.email:hover {
+  background-size: 35% 2px;
+  color: var(--accent-light);
 }
 
 .actions {
@@ -40,4 +55,8 @@
   min-height: 1.6em;
   margin-top: 0.75rem;
   font-weight: 600;
+}
+
+.contact :focus-visible {
+  outline-color: #fff;
 }
