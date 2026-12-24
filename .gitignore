@@ -1,0 +1,8 @@
+node_modules
+build
+coverage
+.firebase
+.history
+.DS_Store
+*.local
+*.log

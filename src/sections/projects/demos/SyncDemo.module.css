@@ -1,0 +1,96 @@
+.device {
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.network {
+  padding: 0.625rem 0.875rem;
+}
+
+.status {
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.375rem;
+  background: var(--synced);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background 0.4s;
+}
+
+.status[data-waiting='true'] {
+  background: var(--waiting);
+}
+
+.records {
+  position: relative;
+  display: grid;
+  align-content: start;
+  height: 12.5rem;
+  padding: 0.25rem 0.875rem;
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 3rem;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  font-weight: 600;
+}
+
+.record:last-child {
+  border-bottom: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem 0.2rem 0.4rem;
+  border-radius: 0.375rem;
+  background: var(--waiting);
+  color: var(--on-waiting);
+  font-size: 0.875rem;
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+
+.record[data-synced='true'] .badge {
+  background: var(--synced);
+  color: var(--on-synced);
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.add:hover {
+  background: var(--accent);
+}
+
+.device :focus-visible {
+  outline-offset: -4px;
+}
+
+.add:focus-visible {
+  outline-color: #fff;
+}

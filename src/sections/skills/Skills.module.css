@@ -1,0 +1,10 @@
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 2rem 3rem;
+}
+
+.group h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.0625rem;
+}

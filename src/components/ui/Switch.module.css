@@ -1,0 +1,49 @@
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.label {
+  flex: 1;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.state {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.track {
+  flex: none;
+  width: 2.75rem;
+  height: 1.5rem;
+  padding: 0.1875rem;
+  border-radius: 2rem;
+  background: #8794aa;
+  transition: background 0.3s;
+}
+
+.thumb {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.switch[aria-checked='true'] .track {
+  background: var(--accent);
+}
+
+.switch[aria-checked='true'] .thumb {
+  transform: translateX(1.25rem);
+}

@@ -1,0 +1,43 @@
+.contact {
+  margin-top: var(--section);
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5rem) var(--gutter) clamp(2rem, 5vw, 3.5rem);
+}
+
+.contact h2 {
+  font-size: clamp(1.625rem, 3vw, 2.125rem);
+}
+
+.intro {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  color: var(--ink-soft);
+}
+
+.email {
+  display: inline-block;
+  margin-block: 1.5rem;
+  font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  color: var(--accent);
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.message {
+  min-height: 1.6em;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}

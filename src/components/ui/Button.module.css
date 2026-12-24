@@ -1,0 +1,38 @@
+/* Shared by links and buttons that look the same. */
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--navy);
+  border-radius: 0.375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.primary {
+  background: var(--navy);
+  color: #fff;
+}
+
+.primary:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.secondary {
+  background: #fff;
+  color: var(--navy);
+}
+
+.secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

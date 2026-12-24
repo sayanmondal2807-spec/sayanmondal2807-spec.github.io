@@ -1,0 +1,88 @@
+.hero {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 3.5rem) clamp(2.5rem, 7vw, 6rem);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter);
+}
+
+.name {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--navy);
+}
+
+.title {
+  margin-top: 0.5rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.intro {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 1rem;
+}
+
+.photo img {
+  width: 100%;
+  border-radius: 0.625rem;
+}
+
+.factsRow {
+  grid-column: 1 / -1;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1.25rem 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.facts dd {
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+@media (max-width: 53.99rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo {
+    order: -1;
+    width: 9rem;
+  }
+
+  /* Head and shoulders only, so the name stays near the top of the screen. */
+  .photo img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+}

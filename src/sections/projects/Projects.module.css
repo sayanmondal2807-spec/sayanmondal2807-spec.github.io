@@ -1,0 +1,57 @@
+.featured {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.others {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  transition: border-color 0.2s;
+}
+
+.card:hover {
+  border-color: #9fb3d1;
+}
+
+.card h3 {
+  font-size: 1.125rem;
+}
+
+.card p {
+  margin-bottom: auto;
+  padding-bottom: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.practice {
+  margin-top: 2.5rem;
+}
+
+.practice h3 {
+  font-size: 1rem;
+}
+
+.practice ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.practice a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  text-underline-offset: 0.25em;
+}
