@@ -4,6 +4,13 @@ export const job = {
   company: 'Osmosys Software Solutions',
   dates: 'Nov 2021 – Present',
   place: 'Remote',
+  award: {
+    name: 'Quarterly Award',
+    period: 'April – June 2026',
+    detail:
+      'For completing a significant OQSHA task on time, with good feedback from the client and my supervisor.',
+    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7493412211542007809/',
+  },
   highlights: [
     {
       lead: '1,000+ code changes merged',

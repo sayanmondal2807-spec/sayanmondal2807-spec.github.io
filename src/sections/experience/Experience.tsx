@@ -1,6 +1,7 @@
 import { useScroll, useSpring } from 'motion/react';
 import * as m from 'motion/react-m';
 import { useRef } from 'react';
+import { Icon } from '../../components/ui/Icon';
 import { Reveal } from '../../components/ui/Reveal';
 import { Section } from '../../components/ui/Section';
 import { job } from '../../content/experience';
@@ -21,6 +22,19 @@ export function Experience() {
             {job.dates}, {job.place.toLowerCase()}
           </p>
           <p>Promoted from {job.previousTitle}</p>
+          <div className={styles.award}>
+            <span className={styles.medal}>
+              <Icon name="award" size={24} />
+            </span>
+            <div>
+              <h4>{job.award.name}</h4>
+              <p className={styles.period}>{job.award.period}</p>
+              <p>{job.award.detail}</p>
+              <a href={job.award.link} target="_blank" rel="noreferrer">
+                See the award on LinkedIn
+              </a>
+            </div>
+          </div>
         </Reveal>
         <div ref={timelineRef} className={styles.timeline}>
           <m.div className={styles.rail} style={{ scaleY: progress }} aria-hidden="true" />
