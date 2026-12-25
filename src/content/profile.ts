@@ -2,7 +2,7 @@ export const profile = {
   name: 'Sayan Mondal',
   title: 'Frontend Developer',
   email: 'sayanmondal2807@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/sayan-mondal-9145731ba',
+  linkedin: 'https://www.linkedin.com/in/sayan-mondal-dev',
   github: 'https://github.com/rgnSayan',
   resume: './Sayan-Mondal-Resume.pdf',
   intro:
