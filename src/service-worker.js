@@ -7,7 +7,9 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll([SHELL, './favicon.svg', ...ASSETS]))
+      .then((cache) =>
+        cache.addAll([new Request(SHELL, { cache: 'reload' }), './favicon.svg', ...ASSETS]),
+      )
       .then(() => self.skipWaiting()),
   );
 });
@@ -31,9 +33,11 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
 
-  // Pages: newest version when there is a network, saved copy when there isn't.
+  // Pages: always check for a newer version, and use the saved copy when offline.
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match(SHELL, { ignoreVary: true })));
+    event.respondWith(
+      fetch(request, { cache: 'no-cache' }).catch(() => caches.match(SHELL, { ignoreVary: true })),
+    );
     return;
   }
 
